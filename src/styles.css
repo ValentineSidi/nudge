@@ -1579,3 +1579,29 @@ textarea:focus-visible {
     bottom: 28px;
   }
 }
+
+/* Soft, borderless, floating style */
+.card, .card-soft, .total-card, .issue-card, .step-card, .about-hero-panel, .about-mini-card,
+.table-wrap, .demo-switch-bar, .draft-box, .empty-state, .issue-section-empty, .member-row-grid {
+  border: none; border-radius: 18px; box-shadow: 0 8px 28px rgba(2,24,38,.10);
+}
+.card, .total-card, .issue-card, .step-card, .about-mini-card { transition: transform 220ms ease, box-shadow 220ms ease; }
+.card:hover, .total-card:hover, .issue-card:hover, .step-card:hover, .about-mini-card:hover {
+  transform: translateY(-4px); box-shadow: 0 16px 36px rgba(2,24,38,.16);
+}
+.tag, .tag-mint, .tag-lime, .tag-yellow, .teammate-chip, .step-number, .feature-bullet, .notice-yellow, .notice-mint,
+.notice-info, .toast.is-warning, .join-code-box, .demo-banner, .about-footer-cta, .about-band, .site-footer, .modal-panel { border: none; }
+.input, .select, .textarea { border: none; background-color: #edf2f4; border-radius: 12px; }
+.btn-secondary, .status-btn, .group-slot-btn, .icon-btn, .segmented, .auth-tabs { border: none; box-shadow: 0 4px 16px rgba(2,24,38,.12); }
+.btn, .status-btn, .group-slot-btn { transition: transform 220ms ease, box-shadow 220ms ease, background 160ms ease; }
+.btn:hover:not(:disabled), .status-btn:hover:not(:disabled), .group-slot-btn:hover:not(:disabled) {
+  transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2,24,38,.18);
+}
+.about-hero {
+  max-width: none; min-height: calc(100vh - 70px); align-content: center;
+  padding: 32px max(24px, calc((100% - 1072px) / 2));
+  background: linear-gradient(rgba(255,255,255,.80), rgba(255,255,255,.80)), url('/students.jpg') center / cover no-repeat;
+}
+.about-hero-title { font-size: clamp(2.2rem, min(5.5vw, 8vh), 4rem); }
+.btn-on-dark-outline { border: none; background: rgba(255,255,255,.14); }
+.issue-footer, .issue-expanded { border-top: none; }
