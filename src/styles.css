@@ -1605,3 +1605,20 @@ textarea:focus-visible {
 .about-hero-title { font-size: clamp(2.2rem, min(5.5vw, 8vh), 4rem); }
 .btn-on-dark-outline { border: none; background: rgba(255,255,255,.14); }
 .issue-footer, .issue-expanded { border-top: none; }
+
+/* Doodle background and lifted boxes */
+body { background: #ffffff url('/doodles.svg') repeat; }
+.app-shell, .about-page, .about-band, .auth-page { background: transparent; }
+.about-band-tint { background: rgba(236,242,243,.72); }
+.about-footer-cta { background: var(--nav); }
+.site-footer { background: #ffffff; }
+.card, .card-soft, .total-card, .issue-card, .step-card, .about-hero-panel, .table-wrap, .empty-state {
+  box-shadow: 0 2px 6px rgba(2,24,38,.10), 0 16px 36px rgba(2,24,38,.14);
+}
+.about-mini-card { box-shadow: 0 2px 6px rgba(2,24,38,.10), 0 8px 18px rgba(2,24,38,.12); }
+.card:hover, .total-card:hover, .issue-card:hover, .step-card:hover, .about-mini-card:hover,
+.card:active, .total-card:active, .issue-card:active, .step-card:active, .about-mini-card:active {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 10px rgba(2,24,38,.12), 0 24px 48px rgba(2,24,38,.20);
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
