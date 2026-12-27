@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+/.amplify/
+
+# Secrets and local environment files
+.env
+.env.*
+.secrets/
+amplify.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and local caches
+*.log
+npm-debug.log*
+.vite/
+.DS_Store
+Thumbs.db

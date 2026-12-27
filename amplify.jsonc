@@ -1,0 +1,22 @@
+// AWS Amplify Gen 3 configuration for Nudge.
+// If the app name "nudge" is already taken when creating the app in AWS,
+// change "name" below to "nudge-ouk".
+{
+  "name": "nudge",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "Nudge",
+      "emailAndPassword": {
+        "enabled": true,
+        "requireEmailVerification": true,
+        "minPasswordLength": 8
+      }
+    }
+  }
+}
