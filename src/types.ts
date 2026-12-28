@@ -2,7 +2,7 @@ export type IssueStatus = 'open' | 'sent' | 'replied' | 'solved'
 
 export type AppMode = 'live' | 'demo'
 
-export type AppTab = 'issues' | 'groups' | 'class-rep' | 'account'
+export type AppTab = 'issues' | 'groups' | 'class' | 'class-rep' | 'account'
 
 export interface Office {
   slug: string

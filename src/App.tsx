@@ -12,6 +12,9 @@ import { AboutView } from './components/AboutView'
 import { AccountView } from './components/AccountView'
 import { AuthView, type AuthScreen } from './components/AuthView'
 import { ClassRepView } from './components/ClassRepView'
+import { ClassView } from './components/ClassView'
+import { resetClassDemo } from './lib/classData'
+import { OfficeEmails } from './components/OfficeEmails'
 import { DraftPreviewModal } from './components/DraftPreviewModal'
 import { GroupsView } from './components/GroupsView'
 import type { ActivityFormInput } from './components/GroupsRepPanel'
@@ -347,6 +350,8 @@ export default function App() {
   }
 
   function resetDemoData() {
+    resetClassDemo()
+    setActiveTab('issues')
     saveDemoIssues(createInitialDemoIssues())
     saveDemoGroups(createInitialDemoGroupActivities())
     setDemoIdentity(DEMO_MEMBER_IDENTITY)
@@ -1074,6 +1079,14 @@ export default function App() {
             </button>
             <button
               type="button"
+              className={`nav-btn ${activeTab === 'class' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('class')}
+            >
+              <IconUsers size={18} />
+              Class
+            </button>
+            <button
+              type="button"
               className={`nav-btn ${activeTab === 'class-rep' ? 'is-active' : ''}`}
               onClick={() => setActiveTab('class-rep')}
             >
@@ -1151,6 +1164,10 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'class' && mode && (
+          <ClassView mode={mode} isRep={isClassRep} issues={issues} offices={offices} />
+        )}
+
         {activeTab === 'class-rep' && (
           <ClassRepView
             isAuthorized={isClassRep}
@@ -1161,6 +1178,14 @@ export default function App() {
               void loadLiveClassRep()
             }}
             onReportOwnIssue={() => setShowReportModal(true)}
+          />
+        )}
+
+        {activeTab === 'class-rep' && isClassRep && mode && (
+          <OfficeEmails
+            mode={mode}
+            offices={offices}
+            onSaved={(saved) => setOffices((list) => list.map((o) => (o.slug === saved.slug ? saved : o)))}
           />
         )}
 
@@ -1193,6 +1218,14 @@ export default function App() {
         >
           <IconGrid size={20} />
           Groups
+        </button>
+        <button
+          type="button"
+          className={`bottom-nav-btn ${activeTab === 'class' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('class')}
+        >
+          <IconUsers size={20} />
+          Class
         </button>
         <button
           type="button"

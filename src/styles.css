@@ -245,7 +245,7 @@ textarea:focus-visible {
   bottom: 0;
   z-index: 28;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: var(--nav);
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
   gap: 4px;
@@ -1622,3 +1622,31 @@ body { background: #ffffff url('/doodles.svg') repeat; }
   box-shadow: 0 4px 10px rgba(2,24,38,.12), 0 24px 48px rgba(2,24,38,.20);
 }
 .btn:active:not(:disabled) { transform: translateY(1px); }
+
+/* No divider lines: rows are separated by spacing and a soft tint. */
+.demo-banner, .about-band, .about-footer-cta, .site-footer, .issue-footer, .issue-expanded,
+.data-table td, .data-table th, .roster-row, .draft-body, .detail-item, .modal-panel {
+  border-top: none;
+  border-bottom: none;
+}
+.data-table tbody tr:nth-child(even) td { background: #f3f7f8; }
+.roster-row { border-radius: 12px; }
+.roster-row:nth-child(even) { background: #f3f7f8; }
+
+/* Use the full screen width */
+@media (min-width: 760px) {
+  .main-content, .topbar-inner, .demo-banner-inner, .about-section, .site-footer-inner {
+    max-width: none; padding-left: 40px; padding-right: 40px;
+  }
+  .about-hero { padding-left: 40px; padding-right: 40px; }
+}
+
+.site-footer {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--nav); color: #ffffff; padding: 28px 16px; font-size: 22px; font-weight: 800;
+}
+.site-footer-mark {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 10px; background: #06F284; color: #021826;
+}
+.page-header .segmented { flex-wrap: wrap; }

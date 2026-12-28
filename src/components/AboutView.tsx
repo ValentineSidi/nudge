@@ -251,10 +251,8 @@ export function AboutView({ onSignUp, onSignIn, onTryDemo }: AboutViewProps) {
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer-inner">
-          <span>Nudge</span>
-          <span>Made for students and class reps</span>
-        </div>
+        <span className="site-footer-mark">N</span>
+        <span>Nudge</span>
       </footer>
     </div>
   )
