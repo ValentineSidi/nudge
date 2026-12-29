@@ -1,6 +1,7 @@
-import type { UserProfile } from '../types'
+import type { Office, UserProfile } from '../types'
 
 interface AccountViewProps {
+  offices: Office[]
   isDemo: boolean
   user: UserProfile
   isClassRep: boolean
@@ -9,6 +10,7 @@ interface AccountViewProps {
 }
 
 export function AccountView({
+  offices,
   isDemo,
   user,
   isClassRep,
@@ -45,6 +47,23 @@ export function AccountView({
               <dd>{isClassRep ? 'Student and class rep' : 'Student'}</dd>
             </div>
           </dl>
+        </section>
+
+        <section className="card">
+          <h2 className="section-title">Office emails</h2>
+          {offices.map((office) => {
+            const isSet = office.email.includes('@') && !office.email.startsWith('REPLACE_')
+            return (
+              <div className="roster-row" key={office.slug}>
+                <div className="roster-row-main">
+                  <span className="roster-row-name">{office.name}</span>
+                  {isSet
+                    ? <a href={`mailto:${office.email}`} style={{ overflowWrap: 'anywhere' }}>{office.email}</a>
+                    : <span>Not added yet</span>}
+                </div>
+              </div>
+            )
+          })}
         </section>
 
         <section className="card-soft">

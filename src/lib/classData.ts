@@ -1,18 +1,35 @@
-export interface Entry { id: number; fullName: string; admissionNumber: string; unit: string; missing: string }
+export interface Entry {
+  id: number; fullName: string; admissionNumber: string; unit: string; missing: string; mine?: boolean
+}
 export interface Collection { id: number; title: string; units: string[]; closesAt: string; entries: Entry[] }
 export interface Response {
   key: string; fullName: string; admissionNumber: string; note: string; placed: boolean; isYou: boolean
 }
 export interface Activity { id: number; title: string; details: string; responses: Response[] }
 
+export const DEMO_NAMES = [
+  'Amani Kiprop', 'Brian Otieno', 'Cynthia Wanjiru', 'David Mutua', 'Esther Achieng',
+  'Felix Kamau', 'Grace Njeri', 'Hassan Abdi', 'Irene Chebet', 'James Odhiambo',
+  'Kevin Mwangi', 'Lilian Moraa', 'Mercy Atieno', 'Nelson Kiptoo', 'Olive Wambui',
+  'Peter Barasa', 'Queen Nasimiyu', 'Ryan Muthoni', 'Sharon Jepkorir', 'Timothy Omondi',
+]
+const UNITS = ['Human Computer Interaction', 'Database Systems', 'Discrete Mathematics', 'Operating Systems', 'Computer Networks']
+
+function sampleEntries(): Entry[] {
+  return DEMO_NAMES.map((fullName, i) => ({
+    id: i + 1, fullName, admissionNumber: `DEMO/${101 + i}/2026`,
+    unit: UNITS[i % UNITS.length], missing: ['CAT', 'Exam', 'Both'][i % 3],
+  }))
+}
+
 function sample() {
   return {
     collections: [{
       id: 1,
       title: 'Missing marks',
-      units: ['Human Computer Interaction', 'Database Systems', 'Discrete Mathematics'],
+      units: UNITS,
       closesAt: new Date(Date.now() + 7 * 86400000).toISOString(),
-      entries: [{ id: 1, fullName: 'Amani Kiprop', admissionNumber: 'DEMO/102/2026', unit: 'Database Systems', missing: 'CAT' }],
+      entries: sampleEntries(),
     }] as Collection[],
     activities: [{
       id: 1,

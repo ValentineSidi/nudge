@@ -1165,7 +1165,7 @@ export default function App() {
         )}
 
         {activeTab === 'class' && mode && (
-          <ClassView mode={mode} isRep={isClassRep} issues={issues} offices={offices} />
+          <ClassView mode={mode} isRep={isClassRep} issues={issues} />
         )}
 
         {activeTab === 'class-rep' && (
@@ -1191,6 +1191,7 @@ export default function App() {
 
         {activeTab === 'account' && (
           <AccountView
+            offices={offices}
             isDemo={mode === 'demo'}
             user={user}
             isClassRep={isClassRep}

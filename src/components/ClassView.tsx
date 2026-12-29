@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { friendlyDataError, getBackend } from '../lib/backend'
 import { ActivitiesView } from './ActivitiesView'
 import { CollectView } from './CollectView'
+import { DEMO_NAMES } from '../lib/classData'
 import { SharedIssues } from './SharedIssues'
-import type { AppMode, IssueRecord, Office } from '../types'
+import type { AppMode, IssueRecord } from '../types'
 
 interface Member { id: string | null; username: string; isRep: boolean; isYou: boolean }
 interface Post {
@@ -11,11 +12,12 @@ interface Post {
   solution: string; sharedBy: string | null; canRemove: boolean
 }
 
-const DEMO_MEMBERS: Member[] = [
-  { id: 'demo-user', username: 'demo_student', isRep: true, isYou: true },
-  { id: 'm2', username: 'amani_k', isRep: false, isYou: false },
-  { id: 'm3', username: 'brian_o', isRep: false, isYou: false },
-]
+const DEMO_MEMBERS: Member[] = DEMO_NAMES.map((name, i) => ({
+  id: i === 0 ? 'demo-user' : `m${i + 1}`,
+  username: i === 0 ? 'demo_student' : name.toLowerCase().replace(' ', '_'),
+  isRep: i === 0,
+  isYou: i === 0,
+}))
 const DEMO_POSTS: Post[] = [
   {
     id: 1, officeName: 'IT and Portal Support', topicLabel: 'Missing units or login issue on LMS',
@@ -25,8 +27,11 @@ const DEMO_POSTS: Post[] = [
   },
 ]
 
-export function ClassView({ mode, isRep, issues, offices }: { mode: AppMode; isRep: boolean; issues: IssueRecord[]; offices: Office[] }) {
+export function ClassView(props: { mode: AppMode; isRep: boolean; issues: IssueRecord[] }) {
+  const { mode, issues } = props
   const demo = mode === 'demo'
+  const [asStudent, setAsStudent] = useState(false)
+  const isRep = props.isRep && !asStudent
   const [view, setView] = useState<'solved' | 'collect' | 'activities' | 'issues' | 'members'>('collect')
   const [members, setMembers] = useState<Member[]>(demo ? DEMO_MEMBERS : [])
   const [posts, setPosts] = useState<Post[]>(demo ? DEMO_POSTS : [])
@@ -120,26 +125,13 @@ export function ClassView({ mode, isRep, issues, offices }: { mode: AppMode; isR
         </div>
       </div>
 
-      {error && <div className="notice-yellow" role="alert" style={{ marginBottom: 16 }}>{error}</div>}
-
-      {(view === 'solved' || view === 'issues') && (
-        <div className="card" style={{ marginBottom: 24 }}>
-          <h2 className="section-title">Office emails</h2>
-          {offices.map((office) => {
-            const isSet = office.email.includes('@') && !office.email.startsWith('REPLACE_')
-            return (
-              <div className="roster-row" key={office.slug}>
-                <div className="roster-row-main">
-                  <span className="roster-row-name">{office.name}</span>
-                  {isSet
-                    ? <a href={`mailto:${office.email}`} style={{ overflowWrap: 'anywhere' }}>{office.email}</a>
-                    : <span>Not added yet</span>}
-                </div>
-              </div>
-            )
-          })}
-        </div>
+      {demo && (
+        <button type="button" className="btn btn-secondary" style={{ marginBottom: 20 }} onClick={() => setAsStudent(!asStudent)}>
+          {asStudent ? 'Back to rep view' : 'See what students see'}
+        </button>
       )}
+
+      {error && <div className="notice-yellow" role="alert" style={{ marginBottom: 16 }}>{error}</div>}
 
       {view === 'collect' ? (
         <CollectView demo={demo} isRep={isRep} />
